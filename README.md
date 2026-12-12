@@ -1,8 +1,8 @@
 # Midra
 
-**A persistent x64 Mythic agent for authorized Windows red-team scopes.**
+**A persistent x64 Mythic agent for Windows.**
 
-Midra is a small, modular C17 agent for Mythic 3.x. It provides streaming file
+Midra is a small, modular C agent for Mythic 3.x. It provides streaming file
 transfer, in-process x64 shellcode execution, command execution without a
 console window, current-user Run-key persistence, and a Foliage-inspired APC
 sleep mask. It is deliberately not a COFF/BOF loader, a reflective PE loader, a
@@ -14,8 +14,7 @@ DLL plugin host, or a remote-injection framework.
 > **Status:** lab-ready; not a production C2 platform and not an EDR/AV bypass.
 
 This repository is for authorized security research, adversary emulation, and
-defensive validation in an isolated laboratory. It is not a turnkey operation
-against third-party systems.
+defensive validation. It is not a turnkey operation against third-party systems.
 
 ## Why Midra
 
@@ -56,16 +55,16 @@ against third-party systems.
 | Build | MinGW-w64 x64, strict warnings-as-errors, generated per-payload header |
 | Protocol | Custom binary protocol v4 with task batching and chunked command output |
 
-## Quick start
+## Build
 
 ### 1. Requirements
 
 - Mythic 3.x with Docker Engine;
-- a disposable Kali/Ubuntu host for Mythic and the payload service;
-- an isolated Windows Server 2019 x64 (or compatible Windows x64) test target;
+- A disposable Kali/Ubuntu host for Mythic and the payload service;
+- An isolated Windows Server 2019 x64 (or compatible Windows x64) test target;
 - MinGW-w64 x64 and GNU make for local agent builds. The Mythic builder image
   installs them automatically;
-- a private lab network. Do not point the callback at a public address.
+- Your private network to point the callback.
 
 ### 2. Install the payload service
 
@@ -119,7 +118,7 @@ masked-sleep loop and makes no network request.
 
 ### 5. Deploy and task
 
-Run the generated `midra.exe` as the authorized test user. Midra starts its
+Run the generated `midra.exe` as the test user. Midra starts its
 persistent loop, ensures the current-user Run value after the safety gate, checks
 in, and polls Mythic. Use the Mythic UI to issue commands; `exec` does not
 provide an interactive console and its stdin is `NUL`.
@@ -206,7 +205,7 @@ make BUILD_DIR=/tmp/midra-build CONFIG_DIR=/tmp/midra-build/generated all
 ```
 
 The result is `midra.exe`, a GUI-subsystem PE32+ x86-64 executable with no
-console window. The build uses C17 with strict warnings-as-errors, stack
+console window. The build uses C with strict warnings-as-errors, stack
 protection, section garbage collection, ASLR, NX compatibility, and
 high-entropy VA.
 
